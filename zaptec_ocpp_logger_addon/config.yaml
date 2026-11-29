@@ -1,0 +1,30 @@
+name: Zaptec OCPP Logger
+slug: zaptec_ocpp_logger
+description: Log OCPP energy meter values, calculate quarter-hour consumption and export monthly CSV reports with session IDs.
+version: 1.0.0
+url: https://example.local/zaptec-ocpp-logger
+arch:
+  - amd64
+  - aarch64
+  - armv7
+startup: services
+boot: auto
+init: false
+map:
+  - share:rw
+options:
+  ha_url: "http://homeassistant:8123"
+  ha_token: ""
+  energy_entity: "sensor.CHARGER_energy_active_import_register"
+  transaction_entity: "sensor.CHARGER_transaction_id"
+  power_entity: "sensor.CHARGER_power_active_import"
+  poll_seconds: 30
+  reports_monthly: true
+schema:
+  ha_url: str
+  ha_token: str
+  energy_entity: str
+  transaction_entity: str
+  power_entity: str
+  poll_seconds: int(10,300)
+  reports_monthly: bool
